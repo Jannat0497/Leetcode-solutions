@@ -1,15 +1,15 @@
 class Solution {
+    List<List<Integer>> list= new ArrayList<>();
     public List<List<Integer>> subsets(int[] nums) {
-    List<List<Integer>> res=new ArrayList <>();
-    solve(res,new ArrayList <>(),nums,0);
-    return res; 
+        backtrack(nums,0,new ArrayList<>());
+        return list;
     }
-    public void solve(List<List<Integer>> res,List<Integer> temp,int[] nums,int start){
-        res.add(new ArrayList<>(temp));
-        for(int i=start;i<nums.length;i++){
-            temp.add(nums[i]);
-            solve(res,temp,nums,i+1);
-            temp.remove(temp.size()-1);
+    public void backtrack(int[] nums,int i, ArrayList<Integer> curr){
+        list.add(new ArrayList<>(curr));
+        for(int j=i;j<nums.length;j++){
+            curr.add(nums[j]);
+            backtrack(nums,j+1,curr);
+            curr.remove(curr.size()-1);
         }
     }
 }
