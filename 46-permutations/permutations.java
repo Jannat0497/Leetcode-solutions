@@ -1,22 +1,21 @@
 class Solution {
+    List<List<Integer>> res= new ArrayList<>();
     public List<List<Integer>> permute(int[] nums) {
-        List<List<Integer>> res=new ArrayList<>();
-        boolean [] used=new boolean[nums.length];
-        solve(res, new ArrayList<>(),nums,used);
+        backtrack(nums,new ArrayList<>(),new boolean[nums.length]);
         return res;
     }
-    public void solve(List<List <Integer>> res,List<Integer> temp ,int[] nums,boolean[] used){
-        if(temp.size()==nums.length){
-            res.add(new ArrayList<>(temp));
+    public void backtrack(int[] nums,ArrayList<Integer> curr,boolean[] visit ){
+        if(curr.size()==nums.length){
+            res.add(new ArrayList<>(curr));
             return;
         }
         for(int i=0;i<nums.length;i++){
-            if(used[i]) continue;
-            used[i]=true;
-            temp.add(nums[i]);
-            solve(res,temp,nums,used);
-            temp.remove(temp.size()-1);
-            used[i]=false;
+            if(visit[i]) continue;
+            visit[i]=true;
+            curr.add(nums[i]);
+            backtrack(nums,curr,visit);
+            curr.remove(curr.size()-1);
+            visit[i]=false;
         }
     }
 }
